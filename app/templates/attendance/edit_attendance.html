@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Edit Attendance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='edit_attendance.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Attendance</h1>
+
+    {% if attendance %}
+
+    <form action="/attendance/edit/{{ attendance.attendance_id }}"
+          method="post">
+
+        <label>Student ID</label>
+
+        <input type="text"
+               value="{{ attendance.student_id }}"
+               readonly>
+
+        <label>Attendance Date</label>
+
+        <input type="text"
+               value="{{ attendance.attendance_date }}"
+               readonly>
+
+        <label>Attendance Status</label>
+
+        <select name="status" required>
+
+            <option value="Present"
+                {% if attendance.status == "Present" %}selected{% endif %}>
+                Present
+            </option>
+
+            <option value="Absent"
+                {% if attendance.status == "Absent" %}selected{% endif %}>
+                Absent
+            </option>
+
+            <option value="Late"
+                {% if attendance.status == "Late" %}selected{% endif %}>
+                Late
+            </option>
+
+            <option value="Leave"
+                {% if attendance.status == "Leave" %}selected{% endif %}>
+                Leave
+            </option>
+
+        </select>
+
+        <button type="submit">Update Attendance</button>
+
+    </form>
+
+    {% else %}
+
+    <p>Attendance record not found.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

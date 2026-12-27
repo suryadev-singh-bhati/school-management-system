@@ -1,0 +1,98 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6fa;
+    color: #333;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 270px;
+    height: 100vh;
+    background-color: #1e293b;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 20px;
+}
+
+.sidebar h3 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: bold;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.sidebar a:hover {
+    background-color: #334155;
+}
+
+.sidebar a.active {
+    background-color: #2563eb;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 270px;
+    padding: 30px;
+}
+
+h2 {
+    color: #1e293b;
+    margin-bottom: 25px;
+}
+
+/* Delete Container */
+.delete-container {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    max-width: 800px;
+}
+
+.delete-container h4 {
+    margin-bottom: 15px;
+    color: #dc3545;
+}
+
+.delete-container p {
+    margin-bottom: 20px;
+}
+
+.table th {
+    background-color: #f1f5f9;
+    width: 35%;
+}
+
+.btn {
+    margin-right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+        padding: 15px;
+    }
+}

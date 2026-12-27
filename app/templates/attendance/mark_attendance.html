@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mark Attendance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='mark_attendance.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Mark Attendance</h1>
+
+    <!-- Select Class -->
+    <form action="/attendance/mark" method="get" class="filter-form">
+
+        <div class="form-group">
+            <label>Academic Year</label>
+
+            <input type="text"
+                   name="academic_year"
+                   placeholder="2026-2027"
+                   value="{{ academic_year }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Class / Standard</label>
+
+            <input type="text"
+                   name="class_name"
+                   placeholder="10"
+                   value="{{ class_name }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Section</label>
+
+            <input type="text"
+                   name="section"
+                   placeholder="A"
+                   value="{{ section }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Attendance Date</label>
+
+            <input type="date"
+                   name="attendance_date"
+                   value="{{ attendance_date }}"
+                   max="{{ today }}"
+                   required>
+        </div>
+
+        <button type="submit" class="load-btn">
+            Load Students
+        </button>
+
+    </form>
+
+
+    <!-- Student Attendance List -->
+    {% if students %}
+
+    <form action="/attendance/save" method="post">
+
+        <input type="hidden"
+               name="academic_year"
+               value="{{ academic_year }}">
+
+        <input type="hidden"
+               name="class_name"
+               value="{{ class_name }}">
+
+        <input type="hidden"
+               name="section"
+               value="{{ section }}">
+
+        <input type="hidden"
+               name="attendance_date"
+               value="{{ attendance_date }}">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Admission Number</th>
+                    <th>Attendance Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>
+                        {{ student.student_id }}
+
+                        <input type="hidden"
+                               name="student_ids"
+                               value="{{ student.student_id }}">
+                    </td>
+
+                    <td>
+                        {{ student.student_name }}
+                    </td>
+
+                    <td>
+                        {{ student.admission_number }}
+                    </td>
+
+                    <td>
+
+                        <select name="statuses" required>
+
+                            <option value="Present" selected>
+                                Present
+                            </option>
+
+                            <option value="Absent">
+                                Absent
+                            </option>
+
+                            <option value="Late">
+                                Late
+                            </option>
+
+                            <option value="Leave">
+                                Leave
+                            </option>
+
+                        </select>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <button type="submit" class="save-btn">
+            Save Attendance
+        </button>
+
+    </form>
+
+    {% elif academic_year and class_name and section %}
+
+        <p class="no-students">No students found.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
