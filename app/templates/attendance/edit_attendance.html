@@ -1,75 +1,130 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Attendance</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', path='edit_attendance.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='edit_attendance.css') }}?v=4">
 </head>
-
 <body>
 
-<div class="container">
+    <div class="sidebar">
+        <h3>School Admin</h3>
 
-    <h1>Edit Attendance</h1>
+        <a href="/auth/dashboard">🏠 Dashboard</a>
+        <a href="/students/list">🎓 Students</a>
+        <a href="/teachers/">👨‍🏫 Teachers</a>
+        <a href="/classes/">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/" class="active">📋 Attendance</a>
+        <a href="/settings/">⚙ Settings</a>
+        <a href="/auth/logout">🚪 Logout</a>
+    </div>
 
-    {% if attendance %}
+    <div class="main-content">
 
-    <form action="/attendance/edit/{{ attendance.attendance_id }}"
-          method="post">
+        <div class="page-header">
+            <h1>Edit Attendance</h1>
+            <a href="/attendance/list" class="btn-back">← Back to List</a>
+        </div>
 
-        <label>Student ID</label>
+        <div class="container">
 
-        <input type="text"
-               value="{{ attendance.student_id }}"
-               readonly>
+            {% if attendance is defined and attendance %}
+            <form action="/attendance/edit/{{ attendance.attendance_id }}" method="post">
 
-        <label>Attendance Date</label>
+                <div class="form-grid">
 
-        <input type="text"
-               value="{{ attendance.attendance_date }}"
-               readonly>
+                    <div class="form-group">
+                        <label for="student_id">Student ID</label>
+                        <input id="student_id"
+                               type="text"
+                               value="{{ attendance.student_id }}"
+                               readonly>
+                    </div>
 
-        <label>Attendance Status</label>
+                    <div class="form-group">
+                        <label for="academic_year">Academic Year</label>
+                        {% set year_options = academic_year_options if academic_year_options is defined else ['2024-2025', '2025-2026', '2026-2027', '2027-2028', '2028-2029'] %}
+                        <select id="academic_year" name="academic_year" required>
+                            <option value="">Select Academic Year</option>
+                            {% if attendance.academic_year and attendance.academic_year not in year_options %}
+                                <option value="{{ attendance.academic_year }}" selected>{{ attendance.academic_year }}</option>
+                            {% endif %}
+                            {% for year in year_options %}
+                                <option value="{{ year }}" {% if attendance.academic_year == year %}selected{% endif %}>{{ year }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
 
-        <select name="status" required>
+                    <div class="form-group">
+                        <label for="class_name">Class / Standard</label>
+                        {% set class_options = ['Nursery', 'LKG', 'UKG', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] %}
+                        <select id="class_name" name="class_name" required>
+                            {% if attendance.class_name and attendance.class_name not in class_options %}
+                                <option value="{{ attendance.class_name }}" selected>{{ attendance.class_name }}</option>
+                            {% endif %}
+                            {% for cls in class_options %}
+                                <option value="{{ cls }}" {% if attendance.class_name == cls %}selected{% endif %}>
+                                    {% if cls in ['Nursery', 'LKG', 'UKG'] %}{{ cls }}{% else %}Class {{ cls }}{% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
 
-            <option value="Present"
-                {% if attendance.status == "Present" %}selected{% endif %}>
-                Present
-            </option>
+                    <div class="form-group">
+                        <label for="section">Section</label>
+                        {% set section_options = ['A', 'B', 'C'] %}
+                        <select id="section" name="section" required>
+                            {% if attendance.section and attendance.section not in section_options %}
+                                <option value="{{ attendance.section }}" selected>{{ attendance.section }}</option>
+                            {% endif %}
+                            {% for sec in section_options %}
+                                <option value="{{ sec }}" {% if attendance.section == sec %}selected{% endif %}>{{ sec }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
 
-            <option value="Absent"
-                {% if attendance.status == "Absent" %}selected{% endif %}>
-                Absent
-            </option>
+                    <div class="form-group">
+                        <label for="attendance_date">Attendance Date</label>
+                        <input id="attendance_date"
+                               type="date"
+                               name="attendance_date"
+                               value="{{ attendance.attendance_date or '' }}"
+                               required>
+                    </div>
 
-            <option value="Late"
-                {% if attendance.status == "Late" %}selected{% endif %}>
-                Late
-            </option>
+                    <div class="form-group">
+                        <label for="status">Attendance Status</label>
+                        <select id="status" name="status" required>
+                            <option value="Present" {% if attendance.status == "Present" %}selected{% endif %}>Present</option>
+                            <option value="Absent" {% if attendance.status == "Absent" %}selected{% endif %}>Absent</option>
+                            <option value="Late" {% if attendance.status == "Late" %}selected{% endif %}>Late</option>
+                            <option value="Leave" {% if attendance.status == "Leave" %}selected{% endif %}>Leave</option>
+                        </select>
+                    </div>
 
-            <option value="Leave"
-                {% if attendance.status == "Leave" %}selected{% endif %}>
-                Leave
-            </option>
+                </div>
 
-        </select>
+                <div class="button-group">
+                    <button type="submit" class="btn-update">
+                        Update Attendance
+                    </button>
 
-        <button type="submit">Update Attendance</button>
+                    <a href="/attendance/list" class="btn-cancel">
+                        Cancel
+                    </a>
+                </div>
 
-    </form>
+            </form>
+            {% else %}
+                <p class="not-found">Attendance record not found.</p>
+                <a href="/attendance/list" class="btn-cancel">Back to Attendance List</a>
+            {% endif %}
 
-    {% else %}
+        </div>
 
-    <p>Attendance record not found.</p>
-
-    {% endif %}
-
-</div>
+    </div>
 
 </body>
 </html>

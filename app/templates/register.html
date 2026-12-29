@@ -1,118 +1,73 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
-<head>     
-    <meta charset="UTF-8">     
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Register</title>
-
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #f0f2f5;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        margin: 0;
-    }
-
-    .container {
-        background: white;
-        width: 350px;
-        padding: 30px;
-        border-radius: 10px;
-        box-shadow: 0 0 10px #ccc;
-    }
-
-    h2 {
-        text-align: center;
-        color: #333;
-    }
-
-    input {
-        width: 100%;
-        padding: 12px;
-        margin: 10px 0;
-        box-sizing: border-box;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-    }
-
-    button {
-        width: 100%;
-        padding: 12px;
-        background: #007bff;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background: #0056b3;
-    }
-
-    .message {
-        text-align: center;
-        color: green;
-    }
-
-    .error {
-        text-align: center;
-        color: red;
-    }
-</style>
-
-
+    <title>School Management - Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='register.css') }}?v=3">
 </head>
-
 <body>
 
-<div class="container">
+    <div class="register-box">
 
-    <h2>Register</h2>
+        <h2>School Management System</h2>
+        <h3>Register</h3>
 
-    {% if message %}
-        <p class="message">{{ message }}</p>
-    {% endif %}
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
 
-    {% if error %}
-        <p class="error">{{ error }}</p>
-    {% endif %}
+        {% if error %}
+            <p class="message">{{ error }}</p>
+        {% endif %}
 
-    <form action="/auth/register" method="POST">
+        <form action="/auth/register" method="post">
 
-        <input
-            type="text"
-            name="username"
-            placeholder="Enter Username"
-            required
-        >
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    id="username"
+                    type="text"
+                    name="username"
+                    minlength="3"
+                    maxlength="50"
+                    placeholder="Enter username (min 3 characters)"
+                    required
+                >
+            </div>
 
-        <input
-            type="email"
-            name="email"
-            placeholder="Enter Email"
-            required
-        >
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter email address"
+                    required
+                >
+            </div>
 
-        <input
-            type="password"
-            name="password"
-            placeholder="Enter Password"
-            required
-        >
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    minlength="8"
+                    placeholder="Enter password (min 8 characters)"
+                    required
+                >
+            </div>
 
-        <button type="submit">Register</button>
+            <button type="submit">Register</button>
 
-    </form>
+        </form>
 
-</div>
+        <div class="login-link">
+            Already have an account? <a href="/auth/login-page">Login</a>
+        </div>
 
+    </div>
 
 </body>
-
 </html>

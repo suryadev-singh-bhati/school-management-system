@@ -1,171 +1,168 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Mark Attendance</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', path='mark_attendance.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='mark_attendance.css') }}?v=4">
 </head>
-
 <body>
 
-<div class="container">
+    <div class="sidebar">
+        <h3>School Admin</h3>
 
-    <h1>Mark Attendance</h1>
+        <a href="/auth/dashboard">🏠 Dashboard</a>
+        <a href="/students/list">🎓 Students</a>
+        <a href="/teachers/">👨‍🏫 Teachers</a>
+        <a href="/classes/">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/" class="active">📋 Attendance</a>
+        <a href="/settings/">⚙ Settings</a>
+        <a href="/auth/logout">🚪 Logout</a>
+    </div>
 
-    <!-- Select Class -->
-    <form action="/attendance/mark" method="get" class="filter-form">
+    <div class="main-content">
 
-        <div class="form-group">
-            <label>Academic Year</label>
+        <div class="page-header">
+            <h1>Mark Attendance</h1>
 
-            <input type="text"
-                   name="academic_year"
-                   placeholder="2026-2027"
-                   value="{{ academic_year }}"
-                   required>
+            <div class="header-actions">
+                <a href="/attendance/list" class="list-btn">View Attendance List</a>
+                <div class="admin">👤 Admin</div>
+            </div>
         </div>
 
-        <div class="form-group">
-            <label>Class / Standard</label>
+        <!-- ATTENDANCE FILTER FORM -->
+        <div class="attendance-card">
+            <h2>Attendance Details</h2>
 
-            <input type="text"
-                   name="class_name"
-                   placeholder="10"
-                   value="{{ class_name }}"
-                   required>
-        </div>
+            <form action="/attendance/mark" method="get">
+                <div class="filter-row">
 
-        <div class="form-group">
-            <label>Section</label>
-
-            <input type="text"
-                   name="section"
-                   placeholder="A"
-                   value="{{ section }}"
-                   required>
-        </div>
-
-        <div class="form-group">
-            <label>Attendance Date</label>
-
-            <input type="date"
-                   name="attendance_date"
-                   value="{{ attendance_date }}"
-                   max="{{ today }}"
-                   required>
-        </div>
-
-        <button type="submit" class="load-btn">
-            Load Students
-        </button>
-
-    </form>
-
-
-    <!-- Student Attendance List -->
-    {% if students %}
-
-    <form action="/attendance/save" method="post">
-
-        <input type="hidden"
-               name="academic_year"
-               value="{{ academic_year }}">
-
-        <input type="hidden"
-               name="class_name"
-               value="{{ class_name }}">
-
-        <input type="hidden"
-               name="section"
-               value="{{ section }}">
-
-        <input type="hidden"
-               name="attendance_date"
-               value="{{ attendance_date }}">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Student ID</th>
-                    <th>Student Name</th>
-                    <th>Admission Number</th>
-                    <th>Attendance Status</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                {% for student in students %}
-
-                <tr>
-
-                    <td>
-                        {{ student.student_id }}
-
-                        <input type="hidden"
-                               name="student_ids"
-                               value="{{ student.student_id }}">
-                    </td>
-
-                    <td>
-                        {{ student.student_name }}
-                    </td>
-
-                    <td>
-                        {{ student.admission_number }}
-                    </td>
-
-                    <td>
-
-                        <select name="statuses" required>
-
-                            <option value="Present" selected>
-                                Present
-                            </option>
-
-                            <option value="Absent">
-                                Absent
-                            </option>
-
-                            <option value="Late">
-                                Late
-                            </option>
-
-                            <option value="Leave">
-                                Leave
-                            </option>
-
+                    <div class="form-group">
+                        <label for="academic_year">Academic Year</label>
+                        {% set year_options = academic_year_options if academic_year_options is defined else ['2024-2025', '2025-2026', '2026-2027', '2027-2028', '2028-2029'] %}
+                        <select id="academic_year" name="academic_year" required>
+                            <option value="">Select Academic Year</option>
+                            {% if academic_year and academic_year not in year_options %}
+                                <option value="{{ academic_year }}" selected>{{ academic_year }}</option>
+                            {% endif %}
+                            {% for year in year_options %}
+                                <option value="{{ year }}" {% if academic_year == year %}selected{% endif %}>{{ year }}</option>
+                            {% endfor %}
                         </select>
+                    </div>
 
-                    </td>
+                    <div class="form-group">
+                        <label for="class_name">Class / Standard</label>
+                        {% set class_options = ['Nursery', 'LKG', 'UKG', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] %}
+                        <select id="class_name" name="class_name" required>
+                            <option value="">Select Class</option>
+                            {% if class_name and class_name not in class_options %}
+                                <option value="{{ class_name }}" selected>{{ class_name }}</option>
+                            {% endif %}
+                            {% for cls in class_options %}
+                                <option value="{{ cls }}" {% if class_name == cls %}selected{% endif %}>
+                                    {% if cls in ['Nursery', 'LKG', 'UKG'] %}{{ cls }}{% else %}Class {{ cls }}{% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
 
-                </tr>
+                    <div class="form-group">
+                        <label for="section">Section</label>
+                        {% set section_options = ['A', 'B', 'C'] %}
+                        <select id="section" name="section" required>
+                            <option value="">Select Section</option>
+                            {% if section and section not in section_options %}
+                                <option value="{{ section }}" selected>{{ section }}</option>
+                            {% endif %}
+                            {% for sec in section_options %}
+                                <option value="{{ sec }}" {% if section == sec %}selected{% endif %}>{{ sec }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
 
-                {% endfor %}
+                    <div class="form-group">
+                        <label for="attendance_date">Attendance Date</label>
+                        <input id="attendance_date"
+                               type="date"
+                               name="attendance_date"
+                               value="{{ attendance_date or '' }}"
+                               {% if today is defined and today %}max="{{ today }}"{% endif %}
+                               required>
+                    </div>
 
-            </tbody>
+                    <div class="form-group button-group">
+                        <button type="submit" class="load-btn">
+                            Load Students
+                        </button>
+                    </div>
 
-        </table>
+                </div>
+            </form>
+        </div>
 
-        <button type="submit" class="save-btn">
-            Save Attendance
-        </button>
+        <!-- STUDENT ATTENDANCE LIST -->
+        {% if students %}
+        <div class="attendance-card">
+            <h2>Student Attendance List</h2>
 
-    </form>
+            <form action="/attendance/save" method="post">
+                <input type="hidden" name="academic_year" value="{{ academic_year or '' }}">
+                <input type="hidden" name="class_name" value="{{ class_name or '' }}">
+                <input type="hidden" name="section" value="{{ section or '' }}">
+                <input type="hidden" name="attendance_date" value="{{ attendance_date or '' }}">
 
-    {% elif academic_year and class_name and section %}
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Attendance Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                            <tr>
+                                <td>
+                                    {{ student.student_id }}
+                                    <input type="hidden"
+                                           name="student_id"
+                                           value="{{ student.student_id }}">
+                                </td>
+                                <td>{{ student.student_name or '' }}</td>
+                                <td>
+                                    <select name="status" required>
+                                        <option value="Present">Present</option>
+                                        <option value="Absent">Absent</option>
+                                        <option value="Late">Late</option>
+                                        <option value="Leave">Leave</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
 
-        <p class="no-students">No students found.</p>
+                <button type="submit" class="save-btn">
+                    Save Attendance
+                </button>
+            </form>
+        </div>
 
-    {% endif %}
+        {% elif academic_year and class_name and section %}
+        <div class="attendance-card">
+            <h2>No Students Found</h2>
+            <p class="empty-message">
+                No students found for this Academic Year, Class, and Section.
+            </p>
+        </div>
+        {% endif %}
 
-</div>
+    </div>
 
 </body>
 </html>

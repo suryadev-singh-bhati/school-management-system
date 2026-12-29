@@ -1,160 +1,293 @@
-
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    background-color: #f4f6fa;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
     color: #333;
 }
 
-/* Sidebar */
+/* SIDEBAR */
 .sidebar {
-    width: 270px;
+    width: 290px;
     height: 100vh;
-    background-color: #1e293b;
-    color: white;
     position: fixed;
     top: 0;
     left: 0;
-    padding: 25px 20px;
+    background-color: #1e293b;
+    color: white;
+    padding: 20px 21px;
+    overflow-y: auto;
+    z-index: 100;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
 }
 
 .sidebar h3 {
-    text-align: center;
-    margin-bottom: 35px;
+    text-align: left;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 8px 0 42px;
+    padding: 0 23px;
+    color: white;
     font-weight: bold;
 }
 
 .sidebar a {
     display: block;
+    font-family: Arial, Helvetica, sans-serif;
     color: white;
     text-decoration: none;
-    padding: 15px 20px;
-    margin-bottom: 10px;
+    padding: 18px 24px;
+    margin: 0 0 8px;
     border-radius: 6px;
     font-size: 16px;
+    line-height: 1.5;
+    font-weight: normal;
+    transition: background-color 0.25s, color 0.25s;
 }
 
 .sidebar a:hover {
     background-color: #334155;
+    color: white;
 }
 
 .sidebar a.active {
     background-color: #2563eb;
+    color: white;
 }
 
-/* Main Content */
+/* MAIN CONTENT */
 .main-content {
-    margin-left: 270px;
+    margin-left: 290px;
     padding: 30px;
+    min-height: 100vh;
 }
 
 .page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
     margin-bottom: 25px;
 }
 
 .page-header h2 {
-    color: #1e293b;
+    color: #343a40;
+    font-size: 36px;
+    font-weight: normal;
+    margin: 0;
 }
 
-/* Search Container */
+.btn-add {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.25s;
+}
+
+.btn-add:hover {
+    background-color: #1d4ed8;
+    color: white;
+}
+
+/* SEARCH CONTAINER */
 .search-container {
     background-color: white;
     padding: 25px;
     border-radius: 10px;
     border: 1px solid #ddd;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
     margin-bottom: 25px;
 }
 
 .search-container h5 {
-    margin-bottom: 20px;
+    margin: 0 0 18px;
+    color: #1e293b;
 }
 
 .search-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
 .form-group label {
     display: block;
     margin-bottom: 8px;
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
 }
 
 .form-group input {
     width: 100%;
-    padding: 10px;
+    padding: 10px 14px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
+    font-size: 14px;
 }
 
 .form-group input:focus {
     outline: none;
     border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 .button-group {
-    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
 }
 
-.button-group .btn {
-    margin-right: 10px;
-}
-
-/* Results Table */
+/* RESULTS TABLE */
 .table-container {
     background-color: white;
-    padding: 20px;
+    padding: 25px;
     border-radius: 10px;
     border: 1px solid #ddd;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
 }
 
 .table-container h5 {
-    margin-bottom: 20px;
+    margin: 0 0 20px;
+    color: #1e293b;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    margin-bottom: 0;
 }
 
 .table th,
 .table td {
     vertical-align: middle;
+    text-align: center;
 }
 
-.table thead {
-    background-color: #0d6efd;
+.table thead th {
+    background-color: #1e293b;
     color: white;
+    padding: 14px;
+    border-color: #334155;
+    white-space: nowrap;
 }
 
-/* Delete Form */
+.table tbody tr:hover {
+    background-color: #eff6ff;
+}
+
+.action-cell {
+    white-space: nowrap;
+}
+
+.action-buttons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
 .delete-form {
-    display: inline;
+    display: inline-block;
+    margin: 0;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-
+/* TABLET */
+@media (max-width: 992px) {
     .sidebar {
-        width: 200px;
+        width: 230px;
+        padding: 18px 14px;
+    }
+
+    .sidebar h3 {
+        font-size: 23px;
+        padding: 0 12px;
+        margin-bottom: 28px;
+    }
+
+    .sidebar a {
+        padding: 14px 16px;
+        font-size: 15px;
     }
 
     .main-content {
-        margin-left: 200px;
-        padding: 15px;
+        margin-left: 230px;
+        padding: 22px;
+    }
+
+    .page-header h2 {
+        font-size: 28px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .sidebar h3 {
+        width: 100%;
+        font-size: 22px;
+        margin: 0 0 10px;
+        padding: 0 4px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px 12px;
+        margin-bottom: 0;
+        font-size: 14px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 18px 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .page-header h2 {
+        font-size: 26px;
+    }
+
+    .search-container,
+    .table-container {
+        padding: 16px;
     }
 
     .search-grid {
         grid-template-columns: 1fr;
     }
 
-    .page-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
+    .table {
+        min-width: 720px;
     }
 }

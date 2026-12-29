@@ -1,197 +1,235 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Edit Student</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', path='edit_student.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='edit_student.css') }}?v=4">
 </head>
 <body>
 
-    <!-- SIDEBAR -->
     <div class="sidebar">
-        <h2>School Admin</h2>
+        <h3>School Admin</h3>
 
-        <ul>
-            <li><a href="/auth/dashboard">🏠 Dashboard</a></li>
-            <li><a href="/students/add">🎓 Add Student</a></li>
-            <li><a href="/students/list" class="active">📋 Student List</a></li>
-            <li><a href="#">💰 Fees Management</a></li>
-            <li><a href="#">🗓 Attendance</a></li>
-            <li><a href="#">📚 Classes</a></li>
-            <li><a href="#">👨‍🏫 Teachers</a></li>
-            <li><a href="/auth/logout">🚪 Logout</a></li>
-        </ul>
+        <a href="/auth/dashboard">🏠 Dashboard</a>
+        <a href="/students/list" class="active">🎓 Students</a>
+        <a href="/teachers/">👨‍🏫 Teachers</a>
+        <a href="/classes/">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/">📋 Attendance</a>
+        <a href="/settings/">⚙ Settings</a>
+        <a href="/auth/logout">🚪 Logout</a>
     </div>
 
-    <!-- MAIN CONTENT -->
     <div class="main-content">
+
+        <div class="page-header">
+            <h1>Edit Student</h1>
+            <a href="/students/list" class="btn-back">← Back to List</a>
+        </div>
 
         <div class="container">
 
-            <h1>Edit Student</h1>
+            {% if message %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+            {% endif %}
 
-            <form action="/students/edit/{{ student.student_id }}"
-                  method="post">
+            {% if student is defined and student %}
+            <form action="/students/edit/{{ student.student_id }}" method="post">
 
-                <h2>Personal Details</h2>
+                <div class="section">
+                    <h2>Personal Details</h2>
 
-                <div class="form-group">
-                    <label>Student Name</label>
-                    <input type="text"
-                           name="student_name"
-                           value="{{ student.student_name or '' }}"
-                           required>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="student_name">Student Name</label>
+                            <input id="student_name"
+                                   type="text"
+                                   name="student_name"
+                                   value="{{ student.student_name or '' }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date_of_birth">Date of Birth</label>
+                            <input id="date_of_birth"
+                                   type="date"
+                                   name="date_of_birth"
+                                   value="{{ student.date_of_birth or '' }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="Male" {% if student.gender == "Male" %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if student.gender == "Female" %}selected{% endif %}>Female</option>
+                                <option value="Other" {% if student.gender == "Other" %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact_number">Contact Number</label>
+                            <input id="contact_number"
+                                   type="tel"
+                                   name="contact_number"
+                                   value="{{ student.contact_number or '' }}"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email_id">Email ID</label>
+                            <input id="email_id"
+                                   type="email"
+                                   name="email_id"
+                                   value="{{ student.email_id or '' }}">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="address">Address</label>
+                            <textarea id="address"
+                                      name="address"
+                                      rows="3"
+                                      required>{{ student.address or '' }}</textarea>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Date of Birth</label>
-                    <input type="date"
-                           name="date_of_birth"
-                           value="{{ student.date_of_birth }}"
-                           required>
+                <div class="section">
+                    <h2>Parent Details</h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="father_name">Father Name</label>
+                            <input id="father_name"
+                                   type="text"
+                                   name="father_name"
+                                   value="{{ student.father_name or '' }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="father_contact_number">Father Contact Number</label>
+                            <input id="father_contact_number"
+                                   type="tel"
+                                   name="father_contact_number"
+                                   value="{{ student.father_contact_number or '' }}"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mother_name">Mother Name</label>
+                            <input id="mother_name"
+                                   type="text"
+                                   name="mother_name"
+                                   value="{{ student.mother_name or '' }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mother_contact_number">Mother Contact Number</label>
+                            <input id="mother_contact_number"
+                                   type="tel"
+                                   name="mother_contact_number"
+                                   value="{{ student.mother_contact_number or '' }}"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guardian_name">Guardian Name (Optional)</label>
+                            <input id="guardian_name"
+                                   type="text"
+                                   name="guardian_name"
+                                   value="{{ student.guardian_name or '' }}">
+                        </div>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Gender</label>
-                    <select name="gender" required>
-                        <option value="Male"
-                            {% if student.gender == "Male" %}selected{% endif %}>
-                            Male
-                        </option>
+                <div class="section">
+                    <h2>Academic Details</h2>
 
-                        <option value="Female"
-                            {% if student.gender == "Female" %}selected{% endif %}>
-                            Female
-                        </option>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="admission_number">Admission Number</label>
+                            <input id="admission_number"
+                                   type="text"
+                                   name="admission_number"
+                                   value="{{ student.admission_number or '' }}"
+                                   required>
+                        </div>
 
-                        <option value="Other"
-                            {% if student.gender == "Other" %}selected{% endif %}>
-                            Other
-                        </option>
-                    </select>
-                </div>
+                        <div class="form-group">
+                            <label for="class_and_standard">Class / Standard</label>
+                            {% set class_options = ['Nursery', 'LKG', 'UKG', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] %}
+                            <select id="class_and_standard" name="class_and_standard" required>
+                                <option value="">Select Class</option>
+                                {% if student.class_and_standard and student.class_and_standard not in class_options %}
+                                    <option value="{{ student.class_and_standard }}" selected>{{ student.class_and_standard }}</option>
+                                {% endif %}
+                                {% for cls in class_options %}
+                                    <option value="{{ cls }}" {% if student.class_and_standard == cls %}selected{% endif %}>
+                                        {% if cls in ['Nursery', 'LKG', 'UKG'] %}{{ cls }}{% else %}Class {{ cls }}{% endif %}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
 
-                <div class="form-group">
-                    <label>Contact Number</label>
-                    <input type="text"
-                           name="contact_number"
-                           value="{{ student.contact_number or '' }}"
-                           required>
-                </div>
+                        <div class="form-group">
+                            <label for="section">Section</label>
+                            {% set section_options = ['A', 'B', 'C'] %}
+                            <select id="section" name="section" required>
+                                <option value="">Select Section</option>
+                                {% if student.section and student.section not in section_options %}
+                                    <option value="{{ student.section }}" selected>{{ student.section }}</option>
+                                {% endif %}
+                                {% for sec in section_options %}
+                                    <option value="{{ sec }}" {% if student.section == sec %}selected{% endif %}>{{ sec }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
 
-                <div class="form-group">
-                    <label>Email ID</label>
-                    <input type="email"
-                           name="email_id"
-                           value="{{ student.email_id or '' }}">
-                </div>
+                        <div class="form-group">
+                            <label for="previous_school_name">Previous School Name</label>
+                            <input id="previous_school_name"
+                                   type="text"
+                                   name="previous_school_name"
+                                   value="{{ student.previous_school_name or '' }}">
+                        </div>
 
-                <div class="form-group">
-                    <label>Address</label>
-                    <textarea name="address"
-                              required>{{ student.address or '' }}</textarea>
-                </div>
+                        <div class="form-group">
+                            <label for="previous_class">Previous Class</label>
+                            <input id="previous_class"
+                                   type="text"
+                                   name="previous_class"
+                                   value="{{ student.previous_class or '' }}">
+                        </div>
 
-                <h2>Parent Details</h2>
+                        <div class="form-group">
+                            <label for="academic_year">Academic Year</label>
+                            <input id="academic_year"
+                                   type="text"
+                                   name="academic_year"
+                                   value="{{ student.academic_year or '' }}"
+                                   required>
+                        </div>
 
-                <div class="form-group">
-                    <label>Father Name</label>
-                    <input type="text"
-                           name="father_name"
-                           value="{{ student.father_name or '' }}"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Father Contact Number</label>
-                    <input type="text"
-                           name="father_contact_number"
-                           value="{{ student.father_contact_number or '' }}"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Mother Name</label>
-                    <input type="text"
-                           name="mother_name"
-                           value="{{ student.mother_name or '' }}"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Mother Contact Number</label>
-                    <input type="text"
-                           name="mother_contact_number"
-                           value="{{ student.mother_contact_number or '' }}"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Guardian Name</label>
-                    <input type="text"
-                           name="guardian_name"
-                           value="{{ student.guardian_name or '' }}">
-                </div>
-
-                <h2>Academic Details</h2>
-
-                <div class="form-group">
-                    <label>Admission Number</label>
-                    <input type="text"
-                           name="admission_number"
-                           value="{{ student.admission_number or '' }}"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Class / Standard</label>
-                    <input type="text"
-                           name="class_and_standard"
-                           value="{{ student.class_and_standard or '' }}"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Section</label>
-                    <input type="text"
-                           name="section"
-                           value="{{ student.section or '' }}"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Previous School Name</label>
-                    <input type="text"
-                           name="previous_school_name"
-                           value="{{ student.previous_school_name or '' }}">
-                </div>
-
-                <div class="form-group">
-                    <label>Previous Class</label>
-                    <input type="text"
-                           name="previous_class"
-                           value="{{ student.previous_class or '' }}">
-                </div>
-
-                <div class="form-group">
-                    <label>Academic Year</label>
-                    <input type="text"
-                           name="academic_year"
-                           value="{{ student.academic_year or '' }}"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Admission Date</label>
-                    <input type="date"
-                           name="admission_date"
-                           value="{{ student.admission_date }}"
-                           required>
+                        <div class="form-group">
+                            <label for="admission_date">Admission Date</label>
+                            <input id="admission_date"
+                                   type="date"
+                                   name="admission_date"
+                                   value="{{ student.admission_date or '' }}"
+                                   required>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="button-group">
@@ -205,6 +243,12 @@
                 </div>
 
             </form>
+            {% else %}
+                <p class="error-message">
+                    Unable to load student details.
+                    <a href="/students/list">Back to Student List</a>
+                </p>
+            {% endif %}
 
         </div>
     </div>

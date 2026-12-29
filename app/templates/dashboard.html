@@ -1,61 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Student Management Dashboard</title>
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', path='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='dashboard.css') }}?v=4">
 </head>
-
 <body>
 
-    <!-- Sidebar -->
     <div class="sidebar">
+        <h3>School Admin</h3>
 
-        <h2>School Admin</h2>
-
-        <ul>
-            <li>
-                <a href="/auth/dashboard">🏠 Dashboard</a>
-            </li>
-
-            <li>
-                <a href="/students/list">👨‍🎓 Students</a>
-            </li>
-
-            <li>
-                <a href="#">👨‍🏫 Teachers</a>
-            </li>
-
-            <li>
-                <a href="#">📚 Classes</a>
-            </li>
-
-            <li>
-                <a href="#">💰 Fees Management</a>
-            </li>
-
-            <li>
-                <a href="/attendance/mark">📋 Attendance</a>
-            </li>
-
-            <li>
-                <a href="#">⚙ Settings</a>
-            </li>
-
-            <li>
-                <a href="/auth/logout">🚪 Logout</a>
-            </li>
-        </ul>
-
+        <a href="/auth/dashboard" class="active">🏠 Dashboard</a>
+        <a href="/students/list">🎓 Students</a>
+        <a href="/teachers/">👨‍🏫 Teachers</a>
+        <a href="/classes/">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/">📋 Attendance</a>
+        <a href="/settings/">⚙ Settings</a>
+        <a href="/auth/logout">🚪 Logout</a>
     </div>
 
-    <!-- Main Dashboard -->
-   
     <div class="main-content">
 
         <div class="dashboard-header">
@@ -66,8 +31,35 @@
             </a>
         </div>
 
-    </div>
+        <div class="dashboard-cards">
 
+            <div class="card">
+                <h3>Students</h3>
+                <p>Student Management</p>
+                <a href="/students/list">View Students</a>
+            </div>
+
+            <div class="card">
+                <h3>Attendance</h3>
+                <p>Attendance Management</p>
+                <a href="/attendance/mark">Mark Attendance</a>
+            </div>
+
+            <div class="card">
+                <h3>Teachers</h3>
+                <p>Teacher Management</p>
+                <a href="/teachers/">View Teachers</a>
+            </div>
+
+            <div class="card">
+                <h3>Classes</h3>
+                <p>Class Management</p>
+                <a href="/classes/">View Classes</a>
+            </div>
+
+        </div>
+
+    </div>
 
 </body>
 </html>

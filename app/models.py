@@ -2,7 +2,7 @@
 
 from sqlalchemy import (String, Integer, Column, Date, Text, ForeignKey)
 from app.database import Base
-
+from sqlalchemy.orm import relationship
 
 class User(Base):
     __tablename__ = "users"
@@ -16,12 +16,7 @@ class User(Base):
 
 class Student(Base):
     __tablename__ = "students"
-    student_id = Column(
-        Integer,primary_key=True,
-        index=True,
-        autoincrement=True
-        )
-
+    student_id = Column(Integer,primary_key=True,index=True,autoincrement=True)
 
     student_name = Column(String(150),nullable=True)
     date_of_birth = Column(Date, nullable=True)
@@ -58,3 +53,4 @@ class Attendance(Base):
     section = Column(String(50), nullable=False)
     status = Column(String(20), nullable=False, default="Present")
 
+    student = relationship("Student", foreign_keys=[student_id])

@@ -127,9 +127,6 @@ def register_user(
     return response
 
 
-
-# login page
-
 @router.get("/login-page",response_class=HTMLResponse)
 def login_page(request:Request):
     return templates.TemplateResponse(

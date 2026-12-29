@@ -3,6 +3,7 @@ from fastapi import APIRouter , Request, Form , Depends
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.orm import Session
+from sqlalchemy import or_
 from datetime import date
 
 from fastapi import HTTPException
@@ -102,24 +103,7 @@ async def add_student(
             },
             status_code=500
         )
-
-
-
-@router.get("/list",response_class=HTMLResponse)
-def student_list(request: Request,db:Session = Depends(get_db)):
-
-    students = db.query(Student).all()
-
-    return templates.TemplateResponse(
-        request=request,
-        name="student/student_list.html",
-        context={"students":students}
-    )    
-
-
-
-
-from fastapi import HTTPException
+   
 
 
 @router.get("/edit/{student_id}", response_class=HTMLResponse)
@@ -230,7 +214,8 @@ def update_student(
         )
 
 
-@router.get("/list")
+
+@router.get("/list", response_class=HTMLResponse)
 def student_list(
     request: Request,
     search: str = "",
@@ -240,20 +225,8 @@ def student_list(
 
     if search:
         query = query.filter(
-            (Student.student_name == search) |
-            (Student.contact_number == search) |
-            (Student.email_id == search) |
-            (Student.admission_number == search)
+            Student.student_name.ilike(f"%{search}%")
         )
-
-        if search.isdigit():
-            query = query.filter(
-                (Student.student_id == int(search)) |
-                (Student.student_name == search) |
-                (Student.contact_number == search) |
-                (Student.email_id == search) |
-                (Student.admission_number == search)
-            )
 
     students = query.all()
 
@@ -267,8 +240,6 @@ def student_list(
     )
 
 
-from fastapi import HTTPException
-from fastapi.responses import RedirectResponse
 
 
 @router.post("/delete/{student_id}")
