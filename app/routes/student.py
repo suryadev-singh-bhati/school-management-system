@@ -9,9 +9,10 @@ from datetime import date
 from fastapi import HTTPException
 from app.database import get_db
 from app.models import Student
+from app.routes.auth import get_current_user
 
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(get_current_user)])
 
 templates = Jinja2Templates(directory="app/templates")
 
@@ -55,22 +56,31 @@ async def add_student(
 ):
 
     try:
+        existing_student = db.query(Student).filter(
+            Student.admission_number == admission_number
+        ).first()
+
+        if existing_student:
+            return templates.TemplateResponse(
+                request=request,
+                name="student/add_student.html",
+                context={
+                    "message": "Student already added!"
+                }
+            )
 
         new_student = Student(
-
             student_name=student_name,
             date_of_birth=date_of_birth,
             gender=gender,
             contact_number=contact_number,
             email_id=email_id,
             address=address,
-
             father_name=father_name,
             father_contact_number=father_contact_number,
             mother_name=mother_name,
             mother_contact_number=mother_contact_number,
             guardian_name=guardian_name,
-
             admission_number=admission_number,
             class_and_standard=class_and_standard,
             section=section,
@@ -81,25 +91,21 @@ async def add_student(
         )
 
         db.add(new_student)
-
         db.commit()
-
-        db.refresh(new_student)
 
         return RedirectResponse(
             url="/students/list",
             status_code=303
         )
 
-    except Exception as e:
-
+    except Exception:
         db.rollback()
 
         return templates.TemplateResponse(
             request=request,
             name="student/add_student.html",
             context={
-                "message": f"Error saving student: {str(e)}"
+                "message": "Error! Student not added."
             },
             status_code=500
         )

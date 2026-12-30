@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Teacher</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='add_teacher.css') }}?v=1">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>School Admin</h3>
+
+        <a href="/auth/dashboard">🏠 Dashboard</a>
+        <a href="/students/list">🎓 Students</a>
+        <a href="/teachers/" class="active">👨‍🏫 Teachers</a>
+        <a href="/classes/">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/">📋 Attendance</a>
+        <a href="/settings/">⚙ Settings</a>
+        <a href="/auth/logout">🚪 Logout</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="topbar">
+            <h1>Add Teacher</h1>
+
+            <div class="admin-profile">
+                👤 Admin
+            </div>
+        </div>
+
+        <div class="container">
+
+            <h2 class="form-title">Teacher Registration Form</h2>
+
+            {% if message %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            <form action="/teachers/add" method="post">
+
+                <!-- PERSONAL DETAILS -->
+                <div class="section">
+                    <h3>Personal Details</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="teacher_name">Teacher Name</label>
+                            <input id="teacher_name"
+                                   type="text"
+                                   name="teacher_name"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date_of_birth">Date of Birth</label>
+                            <input id="date_of_birth"
+                                   type="date"
+                                   name="date_of_birth"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact_number">Contact Number</label>
+                            <input id="contact_number"
+                                   type="tel"
+                                   name="contact_number"
+                                   maxlength="15"
+                                   inputmode="numeric"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email_id">Email</label>
+                            <input id="email_id"
+                                   type="email"
+                                   name="email_id"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="address">Address</label>
+                            <textarea id="address"
+                                      name="address"
+                                      rows="3"
+                                      maxlength="255"
+                                      required></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- PROFESSIONAL DETAILS -->
+                <div class="section">
+                    <h3>Professional Details</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="qualification">Qualification</label>
+                            <input id="qualification"
+                                   type="text"
+                                   name="qualification"
+                                   maxlength="100"
+                                   placeholder="e.g., B.Ed, M.Sc"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input id="subject"
+                                   type="text"
+                                   name="subject"
+                                   maxlength="100"
+                                   placeholder="e.g., Mathematics"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Experience (Years)</label>
+                            <input id="experience"
+                                   type="number"
+                                   name="experience"
+                                   min="0"
+                                   step="1"
+                                   placeholder="e.g., 5"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="joining_date">Joining Date</label>
+                            <input id="joining_date"
+                                   type="date"
+                                   name="joining_date"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salary">Salary</label>
+                            <input id="salary"
+                                   type="number"
+                                   name="salary"
+                                   min="0"
+                                   step="1"
+                                   placeholder="e.g., 45000"
+                                   required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">
+                        Save Teacher
+                    </button>
+
+                    <a href="/teachers/list" class="btn-cancel">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

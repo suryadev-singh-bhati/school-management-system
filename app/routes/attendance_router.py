@@ -7,9 +7,10 @@ from datetime import date
 from fastapi import HTTPException
 from app.database import get_db
 from app.models import Student, Attendance
+from app.routes.auth import get_current_user
 
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(get_current_user)])
 
 templates = Jinja2Templates(directory="app/templates")
 
@@ -73,6 +74,7 @@ def mark_attendance_page(
 
 @router.post("/save")
 def save_attendance(
+    request: Request,
     academic_year: str = Form(...),
     class_name: str = Form(...),
     section: str = Form(...),
@@ -81,18 +83,32 @@ def save_attendance(
     status: list[str] = Form(...),
     db: Session = Depends(get_db)
 ):
-    
+
     if len(student_id) != len(status):
         return HTMLResponse(
             content="Student ID and status count do not match",
             status_code=400
         )
 
-   
     for i in range(len(student_id)):
 
         current_student_id = student_id[i]
         current_status = status[i]
+
+        allready_attendance = db.query(Attendance).filter(
+            Attendance.student_id == current_student_id,
+            Attendance.attendance_date == attendance_date
+        ).first()
+
+        if allready_attendance:
+            return templates.TemplateResponse(
+                request=request,
+                name="attendance/mark_attendance.html",
+                context={
+                    "error": "Attendance already marked for this student today!"
+                },
+                status_code=400
+            )
 
         student = db.query(Student).filter(
             Student.student_id == current_student_id,

@@ -5,7 +5,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.security import HTTPBearer
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
-from jose import jwt
+from jose import JWTError, jwt
 from pwdlib import PasswordHash
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
@@ -31,6 +31,32 @@ ACCESS_TOKEN_EXPIRE_MINUTES = int(
 )
 
 security = HTTPBearer()
+
+
+class AuthenticationRequired(Exception):
+    pass
+
+
+def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
+    token = request.cookies.get("access_token")
+
+    if not token or not SECRET_KEY:
+        raise AuthenticationRequired()
+
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        sub = payload.get("sub")
+        if sub is None:
+            raise AuthenticationRequired()
+        user_id = int(sub)
+    except (JWTError, TypeError, ValueError):
+        raise AuthenticationRequired()
+
+    user = db.query(User).filter(User.user_id == user_id).first()
+    if user is None:
+        raise AuthenticationRequired()
+
+    return user
 
 
 
@@ -190,7 +216,10 @@ def login(
 
 
 @router.get("/dashboard", response_class=HTMLResponse)
-def dashboard_page(request: Request):
+def dashboard_page(
+    request: Request,
+    current_user: User = Depends(get_current_user)
+):
 
     return templates.TemplateResponse(
         request=request,
@@ -199,3 +228,14 @@ def dashboard_page(request: Request):
             "message": "Welcome to Student Management Dashboard"
         }
     )
+
+@router.get("/logout")
+def logout():
+    response = RedirectResponse(
+        url="/auth/login-page",
+        status_code=303
+    )
+
+    response.delete_cookie("access_token")
+
+    return response

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher List</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='teacher_list.css') }}?v=1">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>School Admin</h3>
+
+        <a href="/auth/dashboard">🏠 Dashboard</a>
+        <a href="/students/list">🎓 Students</a>
+        <a href="/teachers/" class="active">👨‍🏫 Teachers</a>
+        <a href="/classes/">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/">📋 Attendance</a>
+        <a href="/settings/">⚙ Settings</a>
+        <a href="/auth/logout">🚪 Logout</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="topbar">
+            <h1>Teacher List</h1>
+
+            <div class="admin-profile">
+                👤 Admin
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="records-header">
+                <div class="records-title">
+                    <h2>All Teachers</h2>
+                    <span class="count-badge">{{ teachers | length }} Total</span>
+                </div>
+
+                <a href="/teachers/add" class="add-btn">
+                    + Add Teacher
+                </a>
+            </div>
+
+            <form action="/teachers/search" method="get" class="search-form">
+                <input type="text"
+                       name="teacher_name"
+                       class="search-input"
+                       placeholder="Search by exact teacher name..."
+                       value="{{ request.query_params.get('teacher_name', '') }}">
+
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
+
+                <a href="/teachers/list" class="clear-btn">
+                    Clear
+                </a>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Teacher Name</th>
+                            <th>Date of Birth</th>
+                            <th>Gender</th>
+                            <th>Contact Number</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Qualification</th>
+                            <th>Subject</th>
+                            <th>Experience</th>
+                            <th>Joining Date</th>
+                            <th>Salary</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for teacher in teachers %}
+                        <tr>
+                            <td>{{ teacher.teacher_id }}</td>
+                            <td class="name-cell">{{ teacher.teacher_name or '' }}</td>
+                            <td class="nowrap-cell">{{ teacher.date_of_birth or '' }}</td>
+                            <td>{{ teacher.gender or '' }}</td>
+                            <td class="nowrap-cell">{{ teacher.contact_number or '' }}</td>
+                            <td>{{ teacher.email_id or '' }}</td>
+                            <td class="address-cell">{{ teacher.address or '' }}</td>
+                            <td>{{ teacher.qualification or '' }}</td>
+                            <td>
+                                <span class="subject-badge">{{ teacher.subject or '' }}</span>
+                            </td>
+                            <td class="nowrap-cell">
+                                {% if teacher.experience is not none %}
+                                    {{ teacher.experience }} yr{{ '' if teacher.experience == 1 else 's' }}
+                                {% endif %}
+                            </td>
+                            <td class="nowrap-cell">{{ teacher.joining_date or '' }}</td>
+                            <td class="nowrap-cell salary-cell">
+                                {% if teacher.salary is not none %}
+                                    {{ "{:,}".format(teacher.salary) }}
+                                {% endif %}
+                            </td>
+                            <td class="action-cell">
+                                <div class="action-buttons">
+                                    <a href="/teachers/edit/{{ teacher.teacher_id }}"
+                                       class="edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <form action="/teachers/delete/{{ teacher.teacher_id }}"
+                                          method="post"
+                                          class="delete-form"
+                                          onsubmit="return confirm('Are you sure you want to delete this teacher?');">
+                                        <button type="submit" class="delete-btn">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="13" class="no-record">
+                                No teachers found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

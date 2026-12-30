@@ -353,3 +353,30 @@ table select {
         width: 100%;
     }
 }
+
+/* ATTENDANCE ERROR MESSAGE */
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background-color: #fee2e2;
+    color: #b91c1c;
+
+    border: 1px solid #fecaca;
+    border-left: 5px solid #dc2626;
+
+    padding: 15px 20px;
+    margin: 20px 0;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.error-icon {
+    font-size: 22px;
+    font-weight: bold;
+}

@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Class</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='add_class.css') }}?v=1">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>School Admin</h3>
+
+        <a href="/auth/dashboard">🏠 Dashboard</a>
+        <a href="/students/list">🎓 Students</a>
+        <a href="/teachers/">👨‍🏫 Teachers</a>
+        <a href="/classes/" class="active">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/">📋 Attendance</a>
+        <a href="/settings/">⚙ Settings</a>
+        <a href="/auth/logout">🚪 Logout</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="topbar">
+            <h1>Add Class</h1>
+
+            <div class="admin-profile">
+                👤 Admin
+            </div>
+        </div>
+
+        <div class="container">
+
+            <h2 class="form-title">Create New Class</h2>
+
+            {% if message %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            <form action="/classes/add" method="post">
+
+                <!-- CLASS DETAILS -->
+                <div class="section">
+                    <h3>Class Details</h3>
+
+                    <div class="form-grid">
+
+                        <!-- CLASS NAME DROPDOWN -->
+                        <div class="form-group">
+                            <label for="class_name">Class Name / Standard</label>
+
+                            <select id="class_name"
+                                    name="class_name"
+                                    required>
+
+                                <option value="">Select Class</option>
+                                <option value="Nursery">Nursery</option>
+                                <option value="LKG">LKG</option>
+                                <option value="UKG">UKG</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+
+                            </select>
+                        </div>
+
+                        <!-- SECTION -->
+                        <div class="form-group">
+                            <label for="section">Section</label>
+
+                            <input id="section"
+                                   type="text"
+                                   name="section"
+                                   maxlength="10"
+                                   placeholder="e.g., A"
+                                   required>
+                        </div>
+
+                        <!-- ACADEMIC YEAR DROPDOWN -->
+                        <div class="form-group">
+                            <label for="academic_year">Academic Year</label>
+
+                            <select id="academic_year"
+                                    name="academic_year"
+                                    required>
+
+                                <option value="">Select Academic Year</option>
+                                <option value="2025-2026">2025-2026</option>
+                                <option value="2026-2027">2026-2027</option>
+                                <option value="2027-2028">2027-2028</option>
+                                <option value="2028-2029">2028-2029</option>
+                                <option value="2029-2030">2029-2030</option>
+
+                            </select>
+                        </div>
+
+                        <!-- CLASS TEACHER -->
+                        <div class="form-group">
+                            <label for="class_teacher">Class Teacher</label>
+
+                            <input id="class_teacher"
+                                   type="text"
+                                   name="class_teacher"
+                                   maxlength="100"
+                                   placeholder="e.g., John Smith"
+                                   required>
+                        </div>
+
+                        <!-- ROOM NUMBER -->
+                        <div class="form-group">
+                            <label for="room_number">Room Number</label>
+
+                            <input id="room_number"
+                                   type="text"
+                                   name="room_number"
+                                   maxlength="20"
+                                   placeholder="e.g., 101"
+                                   required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="button-group">
+
+                    <button type="submit" class="btn-submit">
+                        Save Class
+                    </button>
+
+                    <a href="/classes/list" class="btn-cancel">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

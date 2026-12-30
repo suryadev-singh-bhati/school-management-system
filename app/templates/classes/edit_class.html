@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Class</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='edit_class.css') }}?v=1">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>School Admin</h3>
+
+        <a href="/auth/dashboard">🏠 Dashboard</a>
+        <a href="/students/list">🎓 Students</a>
+        <a href="/teachers/">👨‍🏫 Teachers</a>
+        <a href="/classes/" class="active">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/">📋 Attendance</a>
+        <a href="/settings/">⚙ Settings</a>
+        <a href="/auth/logout">🚪 Logout</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="topbar">
+            <h1>Edit Class</h1>
+
+            <div class="admin-profile">
+                👤 Admin
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="form-header">
+                <h2 class="form-title">Update Class Details</h2>
+                <a href="/classes/list" class="btn-back">← Back to List</a>
+            </div>
+
+            {% if message %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            {% if class_data is defined and class_data %}
+            <form action="/classes/edit/{{ class_data.class_id }}" method="post">
+
+                <!-- CLASS DETAILS -->
+                <div class="section">
+                    <h3>Class Details</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="class_name">Class Name / Standard</label>
+                            <input id="class_name"
+                                   type="text"
+                                   name="class_name"
+                                   maxlength="50"
+                                   placeholder="e.g., Grade 10"
+                                   value="{{ class_data.class_name or '' }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="section">Section</label>
+                            <input id="section"
+                                   type="text"
+                                   name="section"
+                                   maxlength="10"
+                                   placeholder="e.g., A"
+                                   value="{{ class_data.section or '' }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="academic_year">Academic Year</label>
+                            <input id="academic_year"
+                                   type="text"
+                                   name="academic_year"
+                                   maxlength="20"
+                                   placeholder="e.g., 2026-2027"
+                                   value="{{ class_data.academic_year or '' }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="class_teacher">Class Teacher</label>
+                            <input id="class_teacher"
+                                   type="text"
+                                   name="class_teacher"
+                                   maxlength="100"
+                                   placeholder="e.g., John Smith"
+                                   value="{{ class_data.class_teacher or '' }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="room_number">Room Number</label>
+                            <input id="room_number"
+                                   type="text"
+                                   name="room_number"
+                                   maxlength="20"
+                                   placeholder="e.g., 101"
+                                   value="{{ class_data.room_number or '' }}"
+                                   required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">
+                        Update Class
+                    </button>
+
+                    <a href="/classes/list" class="btn-cancel">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+            {% else %}
+                <div class="error-message">
+                    Class record not found.
+                    <a href="/classes/list">Back to Class List</a>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>
