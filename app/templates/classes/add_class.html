@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Class</title>
+
     <link rel="stylesheet" href="{{ url_for('static', path='add_class.css') }}?v=1">
 </head>
 <body>
@@ -108,16 +109,23 @@
                             </select>
                         </div>
 
-                        <!-- CLASS TEACHER -->
+                        <!-- CLASS TEACHER DROPDOWN -->
                         <div class="form-group">
                             <label for="class_teacher">Class Teacher</label>
 
-                            <input id="class_teacher"
-                                   type="text"
-                                   name="class_teacher"
-                                   maxlength="100"
-                                   placeholder="e.g., John Smith"
-                                   required>
+                            <select id="class_teacher"
+                                    name="class_teacher"
+                                    required>
+
+                                <option value="">Select Teacher</option>
+
+                                {% for teacher in teachers %}
+                                    <option value="{{ teacher.teacher_name }}">
+                                        {{ teacher.teacher_name }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
                         </div>
 
                         <!-- ROOM NUMBER -->

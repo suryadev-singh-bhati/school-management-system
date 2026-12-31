@@ -93,9 +93,6 @@ def create_access_token(data: dict):
 
 
 
-
-# register_page
-
 @router.get("/register-page", response_class=HTMLResponse)
 def register_page(request: Request):
     return templates.TemplateResponse(
@@ -207,8 +204,9 @@ def login(
     response.set_cookie(
         key="access_token",
         value=access_token,
+        path="/",
         httponly=True,
-        secure=False,  
+        secure=False,
         samesite="lax"
     )
 
@@ -236,6 +234,15 @@ def logout():
         status_code=303
     )
 
-    response.delete_cookie("access_token")
+    response.delete_cookie(
+        key="access_token",
+        path="/",
+        httponly=True,
+        secure=False,
+        samesite="lax"
+    )
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
 
     return response

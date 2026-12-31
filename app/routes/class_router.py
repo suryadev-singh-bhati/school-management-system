@@ -5,7 +5,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import Class, Student
+from app.models import Class, Student , Teacher
 
 
 router = APIRouter()
@@ -38,11 +38,14 @@ def class_list(request: Request, db: Session = Depends(get_db)):
 
 
 @router.get("/add", response_class=HTMLResponse)
-def add_class_page(request: Request):
+def add_class_page(request: Request,db:Session = Depends(get_db)):
+
+    teachers = db.query(Teacher).all()
+
     return templates.TemplateResponse(
         request=request,
         name="classes/add_class.html",
-        context={}
+        context={"teachers":teachers}
     )
 
 @router.post("/add")
@@ -73,10 +76,13 @@ def add_class(
         db.rollback()
         print("Error:", e)
 
+        teachers = db.query(Teacher).all()
+
         return templates.TemplateResponse(
             request=Request,
             name="classes/add_class.html",
-            content="Class could not be added.",
+            content={"teachers":teachers,
+                "message":"Class could not be added."},
             status_code=400
         )
 

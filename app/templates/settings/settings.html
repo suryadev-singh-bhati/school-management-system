@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='settings.css') }}?v=2">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>School Admin</h3>
+
+        <a href="/auth/dashboard">🏠 Dashboard</a>
+        <a href="/students/list">🎓 Students</a>
+        <a href="/teachers/">👨‍🏫 Teachers</a>
+        <a href="/classes/">📚 Classes</a>
+        <a href="/fees/">💰 Fees Management</a>
+        <a href="/attendance/">📋 Attendance</a>
+        <a href="/settings/" class="active">⚙ Settings</a>
+        <a href="/auth/logout"
+           onclick="return confirm('Are you sure you want to logout?')">
+            🚪 Logout
+        </a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1>Account Settings</h1>
+                <p class="topbar-subtitle">Manage your profile details and account password</p>
+            </div>
+
+            <div class="admin-profile">
+                👤 {{ user.name or user.username }}
+            </div>
+        </div>
+
+        {% if success_message %}
+        <div class="alert alert-success" role="status">
+            <div class="alert-content">
+                <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>{{ success_message }}</span>
+            </div>
+            <button type="button" class="alert-close" aria-label="Close alert" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endif %}
+
+        {% if error_message %}
+        <div class="alert alert-error" role="alert">
+            <div class="alert-content">
+                <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12" stroke-linecap="round"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16" stroke-linecap="round"/>
+                </svg>
+                <span>{{ error_message }}</span>
+            </div>
+            <button type="button" class="alert-close" aria-label="Close alert" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endif %}
+
+        <!-- Profile Summary Banner -->
+        {% set display_name = ((user.name or '') | trim) or ((user.username or '') | trim) or 'U' %}
+        {% set name_parts = display_name.split() %}
+        {% set initials = (name_parts[0][0] + (name_parts[1][0] if name_parts | length > 1 else '')) | upper %}
+        <div class="profile-banner">
+            <div class="profile-banner-left">
+                <div class="avatar">{{ initials }}</div>
+                <div class="profile-meta">
+                    <div class="profile-name-row">
+                        <h2>{{ user.name or user.username }}</h2>
+                        <span class="status-badge">Active</span>
+                    </div>
+                    <p class="profile-handle">@{{ user.username }}</p>
+                    <p class="profile-email">{{ user.email }}</p>
+                </div>
+            </div>
+
+            <a href="/auth/logout"
+               class="btn-logout"
+               onclick="return confirm('Are you sure you want to logout?')">
+                Sign Out
+            </a>
+        </div>
+
+        <!-- Tabbed Settings Layout -->
+        <div class="settings-layout">
+
+            <nav class="settings-nav" aria-label="Settings sections">
+                <button
+                    type="button"
+                    class="tab-btn {% if active_tab != 'password' %}active{% endif %}"
+                    data-tab="profile"
+                    onclick="switchTab('profile')"
+                >
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>
+                        <strong>Profile</strong>
+                        <small>Name, username &amp; email</small>
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    class="tab-btn {% if active_tab == 'password' %}active{% endif %}"
+                    data-tab="password"
+                    onclick="switchTab('password')"
+                >
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>
+                        <strong>Security</strong>
+                        <small>Change your password</small>
+                    </span>
+                </button>
+            </nav>
+
+            <div class="settings-panels">
+
+                <!-- Profile Panel -->
+                <section
+                    id="panel-profile"
+                    class="container tab-panel {% if active_tab != 'password' %}active{% endif %}"
+                >
+                    <div class="form-header">
+                        <h2 class="form-title">Profile Settings</h2>
+                        <p class="form-subtitle">Update how your account information appears across the portal.</p>
+                    </div>
+
+                    <form action="/settings/profile" method="post">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="name">Full Name</label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    maxlength="75"
+                                    value="{{ user.name or '' }}"
+                                    placeholder="Enter your full name"
+                                >
+                                <small class="field-hint">Optional — up to 75 characters.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    minlength="3"
+                                    maxlength="50"
+                                    value="{{ user.username or '' }}"
+                                    placeholder="Enter username"
+                                    required
+                                >
+                                <small class="field-hint">Must be unique (3–50 characters).</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    value="{{ user.email or '' }}"
+                                    placeholder="Enter email address"
+                                    required
+                                >
+                                <small class="field-hint">Used for signing in to your account.</small>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="submit" class="btn-submit">Save Changes</button>
+                            <button type="reset" class="btn-secondary">Reset</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Password Panel -->
+                <section
+                    id="panel-password"
+                    class="container tab-panel {% if active_tab == 'password' %}active{% endif %}"
+                >
+                    <div class="form-header">
+                        <h2 class="form-title">Change Password</h2>
+                        <p class="form-subtitle">Choose a strong password with at least 8 characters.</p>
+                    </div>
+
+                    <form action="/settings/password" method="post">
+                        <div class="form-group">
+                            <label for="current_password">Current Password</label>
+                            <div class="password-wrapper">
+                                <input
+                                    type="password"
+                                    id="current_password"
+                                    name="current_password"
+                                    placeholder="Enter your current password"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" data-target="current_password" aria-label="Show password">Show</button>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="new_password">New Password</label>
+                                <div class="password-wrapper">
+                                    <input
+                                        type="password"
+                                        id="new_password"
+                                        name="new_password"
+                                        minlength="8"
+                                        placeholder="Minimum 8 characters"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-password" data-target="new_password" aria-label="Show password">Show</button>
+                                </div>
+                                <div class="strength-bar" aria-hidden="true">
+                                    <div id="strength-fill" class="strength-fill"></div>
+                                </div>
+                                <small id="strength-text" class="field-hint">Use letters, numbers &amp; symbols for a stronger password.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm_password">Confirm New Password</label>
+                                <div class="password-wrapper">
+                                    <input
+                                        type="password"
+                                        id="confirm_password"
+                                        name="confirm_password"
+                                        minlength="8"
+                                        placeholder="Re-enter new password"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-password" data-target="confirm_password" aria-label="Show password">Show</button>
+                                </div>
+                                <small id="match-text" class="field-hint">Must match your new password.</small>
+                            </div>
+                        </div>
+
+                        <div class="security-tips">
+                            <strong>Password tips:</strong>
+                            <span>8+ characters</span>
+                            <span>Mix uppercase &amp; lowercase</span>
+                            <span>Include a number or symbol</span>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="submit" class="btn-submit">Update Password</button>
+                            <button type="reset" class="btn-secondary" onclick="resetPasswordHints()">Clear</button>
+                        </div>
+                    </form>
+                </section>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            document.querySelectorAll('.tab-panel').forEach(function (panel) {
+                panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+            });
+        }
+
+        document.querySelectorAll('.toggle-password').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const input = document.getElementById(btn.dataset.target);
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+                btn.textContent = isHidden ? 'Hide' : 'Show';
+                btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+            });
+        });
+
+        const newPasswordInput = document.getElementById('new_password');
+        const confirmPasswordInput = document.getElementById('confirm_password');
+        const strengthFill = document.getElementById('strength-fill');
+        const strengthText = document.getElementById('strength-text');
+        const matchText = document.getElementById('match-text');
+
+        function updateStrength() {
+            const val = newPasswordInput.value;
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+
+            strengthFill.className = 'strength-fill';
+            if (!val) {
+                strengthFill.style.width = '0%';
+                strengthText.textContent = 'Use letters, numbers & symbols for a stronger password.';
+                strengthText.className = 'field-hint';
+            } else if (score <= 1) {
+                strengthFill.style.width = '28%';
+                strengthFill.classList.add('weak');
+                strengthText.textContent = 'Weak password';
+                strengthText.className = 'field-hint text-weak';
+            } else if (score <= 2) {
+                strengthFill.style.width = '60%';
+                strengthFill.classList.add('medium');
+                strengthText.textContent = 'Medium strength';
+                strengthText.className = 'field-hint text-medium';
+            } else {
+                strengthFill.style.width = '100%';
+                strengthFill.classList.add('strong');
+                strengthText.textContent = 'Strong password';
+                strengthText.className = 'field-hint text-strong';
+            }
+            updateMatch();
+        }
+
+        function updateMatch() {
+            const confirmVal = confirmPasswordInput.value;
+            if (!confirmVal) {
+                matchText.textContent = 'Must match your new password.';
+                matchText.className = 'field-hint';
+            } else if (newPasswordInput.value === confirmVal) {
+                matchText.textContent = 'Passwords match.';
+                matchText.className = 'field-hint text-strong';
+            } else {
+                matchText.textContent = 'Passwords do not match.';
+                matchText.className = 'field-hint text-weak';
+            }
+        }
+
+        function resetPasswordHints() {
+            setTimeout(function () {
+                updateStrength();
+                updateMatch();
+            }, 0);
+        }
+
+        newPasswordInput.addEventListener('input', updateStrength);
+        confirmPasswordInput.addEventListener('input', updateMatch);
+    </script>
+
+</body>
+</html>

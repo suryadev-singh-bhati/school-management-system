@@ -11,6 +11,7 @@ from app.routes import class_router
 from fastapi.staticfiles import StaticFiles 
 from app.routes import teacher_router
 from app.routes import  attendance_router
+from app.routes import settings_router
 
 app = FastAPI()
 BASE_DIR = Path(__file__).resolve().parent
@@ -48,21 +49,51 @@ app.include_router(
 app.include_router(
     teacher_router.router,
     prefix="/teachers",
-    tags=["Teachers"]
+    tags=["Teachers"],
+    dependencies=[Depends(get_current_user)]
 )
 
 app.include_router(
     class_router.router,
     prefix="/classes",
-    tags=["Classes"]
+    tags=["Classes"],
+    dependencies=[Depends(get_current_user)]
 )
+
+app.include_router(
+    settings_router.router,
+    prefix="/settings",
+    tags=["Settings"],
+    dependencies=[Depends(get_current_user)]
+)
+
+
+@app.middleware("http")
+async def prevent_cache_after_logout(request: Request, call_next):
+    response = await call_next(request)
+    if not request.url.path.startswith("/static"):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
 
 
 @app.exception_handler(AuthenticationRequired)
 def authentication_required_handler(request: Request, exc: AuthenticationRequired):
     response = RedirectResponse(url="/auth/login-page", status_code=303)
-    response.delete_cookie("access_token")
+    response.delete_cookie(
+        key="access_token",
+        path="/",
+        httponly=True,
+        secure=False,
+        samesite="lax"
+    )
     return response
+
+
+@app.get("/", dependencies=[Depends(get_current_user)])
+def home():
+    return RedirectResponse(url="/auth/dashboard", status_code=303)
 
 
 @app.get("/dashboard")
